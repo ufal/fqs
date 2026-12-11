@@ -1,3 +1,5 @@
+// Part of FQS core: replaced on every update. A module for another front-end implements FrontendModule next to
+// kontext.rs; offer it back as a pull request (see AGENTS.md).
 //! Frontend modules: what FQS can do *for* a frontend (KonText, and later Korp, CQPweb,
 //! NoSketch Engine, …): find the corpora it lacks, and publish a corpus to it — the
 //! frontend's own configuration files, written safely.

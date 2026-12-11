@@ -1,3 +1,5 @@
+// Part of FQS core: replaced on every update. For local needs use the catalogue, corpus settings, the limits file and
+// fqs.json (see AGENTS.md).
 use std::fs;
 use std::fs::OpenOptions;
 use std::io::{BufRead, BufReader, Read, Write};

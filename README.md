@@ -10,6 +10,8 @@ KonText integrate with it (as *frontends*), but neither is required. Only two op
 use the TEITOK integration package **flexicorp** (Python): reindexing TEITOK projects, and XML
 fragments for TEITOK corpora served by CWB (`supports_xml`). See `PYTHON_BIN` below.
 
+<sub>For adaptations with an AI assistant, start from [AGENTS.md](AGENTS.md): it says where changes go so they survive updates.</sub>
+
 ## Installation (systemd)
 
 Building needs **Rust 1.85 or newer** (edition 2024). Distribution packages are often older (Ubuntu 22.04 ships cargo 1.75), so use [rustup](https://rustup.rs) as a normal user (`curl https://sh.rustup.rs -sSf | sh`, then `source ~/.cargo/env`). Build as that user, then install with sudo and `--skip-build`. Build on the target system (or for `x86_64-unknown-linux-musl`): a binary built on a newer distribution may not run on an older glibc.
@@ -132,7 +134,7 @@ cargo run -- admin-token --user ops --ttl 4h
 ```
 
 **Through TEITOK (no token to paste):** `index.php?action=fqsadmin` (TEITOK module
-`teitok_teitok_ui/fqsadmin.php`) serves this UI from the admin listener and forwards
+`teitok_modules/fqsadmin.php`) serves this UI from the admin listener and forwards
 its API calls, signing each one server-side with a 2-minute admin token
 (`aud=fqs-admin`, `user` = the TEITOK user, so the audit log shows who). Only TEITOK
 admins listed in `flexicorp/fqs_admin_users` (comma-separated; `*` = every admin of
@@ -704,7 +706,7 @@ fields, and answers `queryType=lex` (LexCQL). Its public URL is
 `--fcs-base-url` with `fcs` read as `lexfcs` (…/services/fcs →
 …/services/lexfcs), which is also where a lexicon's default PID lives. The query goes to the
 lexicon store unchanged (`lexfcs.py search`, from the lexicon store concept,
-`concepts/lexfcs/proto`), which returns entries already flattened into LexFCS
+`concepts/lexistore/proto`), which returns entries already flattened into LexFCS
 fields; FQS writes the Lex view and a Hits view with `kind`. A Basic Search
 (CQL) at `/lexfcs` is answered too (a CQL term is a LexCQL term: the lemma). `x-fcs-lex-fields` limits the Lex view.
 
