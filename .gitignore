@@ -20,3 +20,4 @@ tmp/
 manatee/libfqs_manatee.dylib
 manatee/libfqs_manatee.so
 manatee/.build-static.log
+Old/

@@ -21,7 +21,7 @@ updates.
 | Limit what visitors, users and admins may run (slots, queue, timeouts, hit caps, denied features) | A limits file: `--limits FILE` / `FQS_LIMITS`; per corpus `settings.limits` | Your limits JSON | README "Roles, tiers and limits" |
 | Restrict a corpus to groups | `settings.access` (`["authenticated"]`, named groups); the front-end signs `groups` in its token | The catalogue | README "Access by group" |
 | Trust roles from your front-end | A shared secret: `--jwt-secret` / `FQS_SECRET`, tokens with `role`, `user`, `groups` claims | `/etc/fqs/fqs.env` | README "Roles, tiers and limits" |
-| Paths, scan roots, front-ends (KonText) of this server | The system config file | `/etc/fqs/fqs.json` (or `FQS_CONFIG`) | `fqs.example.json`; README "Installation" |
+| Paths, scan roots, front-ends (KonText) of this server | The system config file | `/etc/fqs/fqs.json` (or `FQS_CONFIG`) | `deploy/fqs.example.json`; README "Installation" |
 | Use FQS from your own interface or script | The HTTP API (`/corpora`, `/query`, `/run`, `/info`, `/context`, `/session`, …) | Your own client | README; pando's wiki *Result-Format* for the answers |
 | Bring a Manatee corpus to pando | `fqs manatee-export`, then `pando-index --format jsonl` | Your build commands | README "Manatee corpus → pando corpus" |
 

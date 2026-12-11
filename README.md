@@ -164,7 +164,7 @@ The admin listener can stay on localhost; no proxy rule or token handling needed
 - **Audit:** each write (upsert, supersede/deactivate, validate, scan, restart) appends an activity-log line when `--activity-log` is set (`by`, corpus/frontend id, before/after hash where applicable).
 - **Public `GET /health`** is minimal (`ok`, `service`, `version`, `server_name` only). Catalog `db_path` is on admin health and in the `fqs-http.json` sidecar (TEITOK should prefer the sidecar when public health has no `db_path`).
 - **UI tabs:** Corpora, Scan, Backends, Frontends, Settings (report-only), Activity, Health, Reindex jobs.
-- **Scan allowlist:** `FQS_SCAN_ROOTS` / `fqs.json` `scan_roots` (see `fqs.example.json`). Binary defaults are only generic paths (`/srv/teitok`, `/data/corpora`, `~/corpora`, …) — not developer trees.
+- **Scan allowlist:** `FQS_SCAN_ROOTS` / `fqs.json` `scan_roots` (see `deploy/fqs.example.json`). Binary defaults are only generic paths (`/srv/teitok`, `/data/corpora`, `~/corpora`, …) — not developer trees.
 
 ### Frontend modules
 
@@ -748,7 +748,7 @@ cargo run -- corpora export-json --include-noncurrent --output /tmp/fqs-corpora-
 Load mixed TEITOK/non-TEITOK local examples:
 
 ```bash
-cargo run -- corpora upsert-json --json-file corpora-mixed.local.example.json
+cargo run -- corpora upsert-json --json-file deploy/corpora-mixed.example.json
 ```
 
 ## Named queries: reserved name `LAST`
